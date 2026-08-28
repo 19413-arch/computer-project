@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dormitory Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI","Tahoma",sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:220px;
+    height:100vh;
+
+    background:#111827;
+    color:white;
+
+    padding:25px 14px;
+
+    z-index:10;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:700;
+    padding:0 14px;
+    margin-bottom:28px;
+}
+
+.logo span{
+    color:#3b82f6;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.menu button{
+    width:100%;
+    height:43px;
+
+    border:none;
+    background:transparent;
+
+    color:#cbd5e1;
+
+    text-align:left;
+    padding:0 14px;
+
+    border-radius:7px;
+
+    cursor:pointer;
+    font-size:14px;
+
+    transition:.2s;
+}
+
+.menu button:hover{
+    background:#1f2937;
+    color:white;
+}
+
+.menu button.active{
+    background:#2563eb;
+    color:white;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+    margin-left:220px;
+    padding:45px 28px;
+
+    min-height:100vh;
+}
+
+.container{
+    max-width:1480px;
+    margin:auto;
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.page-title h1{
+    font-size:29px;
+    color:#111827;
+}
+
+.page-title p{
+    margin-top:5px;
+    color:#64748b;
+    font-size:14px;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:7px;
+
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-1px);
+}
+
+.primary{
+    background:#2563eb;
+    color:white;
+}
+
+.primary:hover{
+    background:#1d4ed8;
+}
+
+.success{
+    background:#16a34a;
+    color:white;
+}
+
+.warning{
+    background:#f59e0b;
+    color:white;
+}
+
+.danger{
+    background:#dc2626;
+    color:white;
+}
+
+.pay{
+    background:#16a34a;
+    color:white;
+}
+
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary{
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:16px;
+
+    margin-bottom:23px;
+}
+
+.summary-card{
+    background:white;
+
+    border:1px solid #e1e6ee;
+
+    border-radius:12px;
+
+    padding:21px;
+
+    min-height:100px;
+}
+
+.summary-label{
+    color:#64748b;
+    font-size:14px;
+}
+
+.summary-value{
+    margin-top:7px;
+
+    font-size:27px;
+    font-weight:700;
+}
+
+.blue{
+    color:#2563eb;
+}
+
+.green{
+    color:#16a34a;
+}
+
+.red{
+    color:#dc2626;
+}
+
+.orange{
+    color:#ea580c;
+}
+
+
+/* =========================
+   FILTER
+========================= */
+
+.filter-box{
+    background:white;
+
+    border:1px solid #e1e6ee;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    display:flex;
+    gap:10px;
+}
+
+.search{
+    flex:1;
+}
+
+.search input,
+.filter-box select{
+    width:100%;
+    height:42px;
+
+    border:1px solid #d4dbe5;
+
+    border-radius:7px;
+
+    padding:0 13px;
+
+    outline:none;
+
+    background:white;
+
+    font-size:14px;
+}
+
+.search input:focus,
+.filter-box select:focus{
+    border-color:#2563eb;
+
+    box-shadow:
+    0 0 0 3px
+    rgba(37,99,235,.1);
+}
+
+.filter-select{
+    width:250px;
+}
+
+
+/* =========================
+   ROOM GRID
+========================= */
+
+.room-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:17px;
+}
+
+
+/* =========================
+   ROOM CARD
+========================= */
+
+.room-card{
+    background:white;
+
+    border:1px solid #e1e6ee;
+
+    border-radius:13px;
+
+    overflow:hidden;
+
+    transition:.2s;
+}
+
+.room-card:hover{
+    box-shadow:
+    0 8px 25px
+    rgba(15,23,42,.08);
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================
+   ROOM HEADER
+========================= */
+
+.room-header{
+    height:58px;
+
+    padding:0 17px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    border-bottom:1px solid #edf0f4;
+}
+
+.room-number{
+    font-size:18px;
+    font-weight:700;
+}
+
+.status{
+    padding:5px 11px;
+
+    border-radius:20px;
+
+    font-size:12px;
+    font-weight:600;
+}
+
+.status.available{
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+.status.occupied{
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+
+/* =========================
+   ROOM BODY
+========================= */
+
+.room-body{
+    padding:18px;
+
+    min-height:245px;
+}
+
+
+/* =========================
+   TENANT
+========================= */
+
+.tenant{
+    margin-bottom:14px;
+}
+
+.tenant-name{
+    font-size:14px;
+    font-weight:600;
+}
+
+.tenant-phone{
+    color:#64748b;
+
+    font-size:12px;
+
+    margin-top:4px;
+}
+
+
+/* =========================
+   BILL
+========================= */
+
+.bill{
+    background:#f8fafc;
+
+    border-radius:9px;
+
+    padding:11px 13px;
+}
+
+.bill-row{
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:5px 0;
+
+    font-size:13px;
+}
+
+.bill-row span{
+    color:#475569;
+}
+
+.bill-total{
+    display:flex;
+
+    justify-content:space-between;
+
+    border-top:1px solid #e2e8f0;
+
+    margin-top:7px;
+
+    padding-top:10px;
+
+    font-weight:700;
+}
+
+.bill-total strong{
+    color:#111827;
+}
+
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions{
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr 1fr;
+
+    gap:7px;
+
+    margin-top:14px;
+}
+
+.actions button{
+    height:36px;
+
+    font-size:12px;
+}
+
+
+/* =========================
+   EMPTY ROOM
+========================= */
+
+.empty-room{
+    height:245px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+}
+
+.empty-room h3{
+    font-size:15px;
+}
+
+.empty-room p{
+    color:#64748b;
+
+    font-size:12px;
+
+    margin-top:4px;
+
+    margin-bottom:15px;
+}
+
+.empty-room button{
+    padding:10px 19px;
+
+    font-size:13px;
+}
+
+
+/* =========================
+   HISTORY
+========================= */
+
+.history-box{
+    background:white;
+
+    border:1px solid #e1e6ee;
+
+    border-radius:12px;
+
+    overflow:hidden;
+}
+
+.history-top{
+    padding:18px 20px;
+
+    border-bottom:1px solid #edf0f4;
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+}
+
+.history-top h2{
+    font-size:18px;
+}
+
+.history-table{
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+.history-table th{
+    background:#f8fafc;
+
+    color:#64748b;
+
+    font-size:13px;
+
+    text-align:left;
+}
+
+.history-table th,
+.history-table td{
+    padding:14px 18px;
+
+    border-bottom:1px solid #edf0f4;
+}
+
+.history-table td{
+    font-size:13px;
+}
+
+.total-money{
+    color:#2563eb;
+    font-weight:700;
+}
+
+.no-history{
+    padding:60px 20px;
+
+    text-align:center;
+
+    color:#64748b;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(15,23,42,.45);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:100;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+
+    width:100%;
+    max-width:550px;
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    border-radius:14px;
+
+    padding:25px;
+}
+
+.modal-header{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.modal-header h2{
+    font-size:20px;
+}
+
+.close{
+    width:34px;
+    height:34px;
+
+    background:#f1f5f9;
+
+    color:#475569;
+
+    font-size:20px;
+}
+
+.form-section{
+    color:#2563eb;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    margin-top:18px;
+
+    margin-bottom:10px;
+}
+
+.form-group{
+    margin-bottom:13px;
+}
+
+.form-group label{
+    display:block;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    margin-bottom:5px;
+}
+
+.form-group input{
+    width:100%;
+
+    height:42px;
+
+    border:1px solid #d4dbe5;
+
+    border-radius:7px;
+
+    padding:0 12px;
+
+    outline:none;
+}
+
+.calculation{
+    background:#f8fafc;
+
+    padding:13px;
+
+    border-radius:9px;
+
+    margin-top:18px;
+}
+
+.calc-row{
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:5px 0;
+
+    font-size:13px;
+}
+
+.calc-total{
+    display:flex;
+
+    justify-content:space-between;
+
+    border-top:1px solid #e2e8f0;
+
+    padding-top:10px;
+
+    margin-top:7px;
+
+    font-weight:700;
+
+    font-size:16px;
+}
+
+.calc-total strong{
+    color:#2563eb;
+}
+
+.modal-buttons{
+    display:flex;
+
+    gap:8px;
+
+    margin-top:18px;
+}
+
+.modal-buttons button{
+    flex:1;
+
+    height:42px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1100px){
+
+    .room-grid{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .summary{
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        position:static;
+
+        width:100%;
+        height:auto;
+
+        padding:15px;
+    }
+
+    .logo{
+        margin-bottom:12px;
+    }
+
+    .menu{
+        flex-direction:row;
+    }
+
+    .menu button{
+        text-align:center;
+    }
+
+    .main{
+        margin-left:0;
+        padding:25px 15px;
+    }
+
+    .summary{
+        grid-template-columns:1fr;
+    }
+
+    .room-grid{
+        grid-template-columns:1fr;
+    }
+
+    .page-header{
+        align-items:flex-start;
+
+        flex-direction:column;
+
+        gap:12px;
+    }
+
+    .filter-box{
+        flex-direction:column;
+    }
+
+    .filter-select{
+        width:100%;
+    }
+
+    .history-box{
+        overflow-x:auto;
+    }
+
+    .history-table{
+        min-width:700px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        Dormitory
+    </div>
+
+    <div class="menu">
+
+        <button
+            id="roomMenu"
+            class="active"
+            onclick="showPage('rooms')">
+
+            ห้องพัก
+
+        </button>
+
+        <button
+            id="historyMenu"
+            onclick="showPage('history')">
+
+            ประวัติการชำระเงิน
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main">
+
+<div class="container">
+
+
+<!-- =========================
+     ROOM PAGE
+========================= -->
+
+<section
+    id="roomsPage"
+    class="page active">
+
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            <h1>
+                ห้องพัก
+            </h1>
+
+            <p>
+                ภาพรวมการจัดการห้องพัก
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary"
+            style="height:40px;padding:0 18px;"
+            onclick="addRoom()">
+
+            เพิ่มห้อง
+
+        </button>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                ห้องทั้งหมด
+            </div>
+
+            <div
+                id="totalRooms"
+                class="summary-value blue">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                ห้องว่าง
+            </div>
+
+            <div
+                id="availableRooms"
+                class="summary-value green">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                ห้องไม่ว่าง
+            </div>
+
+            <div
+                id="occupiedRooms"
+                class="summary-value red">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                รายได้เดือนนี้
+            </div>
+
+            <div
+                id="income"
+                class="summary-value orange">
+
+                0 บาท
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FILTER -->
+
+    <div class="filter-box">
+
+        <div class="search">
+
+            <input
+                id="search"
+                type="text"
+                placeholder="ค้นหาเลขห้องหรือชื่อผู้เช่า..."
+                oninput="renderRooms()">
+
+        </div>
+
+
+        <div class="filter-select">
+
+            <select
+                id="filter"
+                onchange="renderRooms()">
+
+                <option value="all">
+                    ทุกสถานะ
+                </option>
+
+                <option value="available">
+                    ห้องว่าง
+                </option>
+
+                <option value="occupied">
+                    ห้องไม่ว่าง
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- ROOM GRID -->
+
+    <div
+        id="roomGrid"
+        class="room-grid">
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     HISTORY PAGE
+========================= -->
+
+<section
+    id="historyPage"
+    class="page">
+
+
+    <div class="page-header">
+
+        <div class="page-title">
+
+            <h1>
+                ประวัติการชำระเงิน
+            </h1>
+
+            <p>
+                ตรวจสอบข้อมูลการชำระเงินย้อนหลัง
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="history-box">
+
+        <div class="history-top">
+
+            <h2>
+                รายการชำระเงิน
+            </h2>
+
+            <button
+                class="danger"
+                style="height:37px;padding:0 15px;"
+                onclick="clearHistory()">
+
+                ล้างประวัติ
+
+            </button>
+
+        </div>
+
+
+        <div id="historyContent"></div>
+
+    </div>
+
+
+</section>
+
+
+</div>
+
+</main>
+
+
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div
+    id="modal"
+    class="modal">
+
+    <div class="modal-box">
+
+
+        <div class="modal-header">
+
+            <h2>
+                ข้อมูลผู้เช่า
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="form-section">
+            ข้อมูลผู้เช่า
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                ชื่อผู้เช่า
+            </label>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="กรอกชื่อผู้เช่า">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                เบอร์โทรศัพท์
+            </label>
+
+            <input
+                id="phone"
+                type="text"
+                placeholder="กรอกเบอร์โทรศัพท์">
+
+        </div>
+
+
+        <div class="form-section">
+            มิเตอร์น้ำ
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                มิเตอร์ครั้งก่อน
+            </label>
+
+            <input
+                id="waterOld"
+                type="number"
+                value="0"
+                oninput="calculate()">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                มิเตอร์ครั้งนี้
+            </label>
+
+            <input
+                id="waterNew"
+                type="number"
+                value="0"
+                oninput="calculate()">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                ราคาต่อหน่วย
+            </label>
+
+            <input
+                id="waterRate"
+                type="number"
+                value="20"
+                oninput="calculate()">
+
+        </div>
+
+
+        <div class="form-section">
+            มิเตอร์ไฟ
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                มิเตอร์ครั้งก่อน
+            </label>
+
+            <input
+                id="electricOld"
+                type="number"
+                value="0"
+                oninput="calculate()">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                มิเตอร์ครั้งนี้
+            </label>
+
+            <input
+                id="electricNew"
+                type="number"
+                value="0"
+                oninput="calculate()">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                ราคาต่อหน่วย
+            </label>
+
+            <input
+                id="electricRate"
+                type="number"
+                value="8"
+                oninput="calculate()">
+
+        </div>
+
+
+        <div class="calculation">
+
+            <div class="calc-row">
+
+                <span>ค่าเช่า</span>
+
+                <strong id="rent">
+                    0 บาท
+                </strong>
+
+            </div>
+
+
+            <div class="calc-row">
+
+                <span>ค่าน้ำ</span>
+
+                <strong id="water">
+                    0 บาท
+                </strong>
+
+            </div>
+
+
+            <div class="calc-row">
+
+                <span>ค่าไฟ</span>
+
+                <strong id="electric">
+                    0 บาท
+                </strong>
+
+            </div>
+
+
+            <div class="calc-total">
+
+                <span>
+                    ยอดรวม
+                </span>
+
+                <strong id="total">
+                    0 บาท
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button
+                style="background:#eef2f7;color:#374151;"
+                onclick="closeModal()">
+
+                ยกเลิก
+
+            </button>
+
+
+            <button
+                class="primary"
+                onclick="saveTenant()">
+
+                บันทึกข้อมูล
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+let rooms =
+JSON.parse(
+    localStorage.getItem("dormRooms")
+) || [
+
+    {
+        id:"101",
+        rent:3500,
+        occupied:false,
+        tenant:null
+    },
+
+    {
+        id:"102",
+        rent:3500,
+        occupied:false,
+        tenant:null
+    },
+
+    {
+        id:"103",
+        rent:4000,
+        occupied:false,
+        tenant:null
+    },
+
+    {
+        id:"104",
+        rent:4000,
+        occupied:false,
+        tenant:null
+    },
+
+    {
+        id:"105",
+        rent:3500,
+        occupied:false,
+        tenant:null
+    },
+
+    {
+        id:"106",
+        rent:3500,
+        occupied:false,
+        tenant:null
+    }
+
+];
+
+
+let paymentHistory =
+JSON.parse(
+    localStorage.getItem("paymentHistory")
+) || [];
+
+
+let selectedRoom = null;
+
+
+/* =========================
+   PAGE
+========================= */
+
+function showPage(page){
+
+    const roomsPage =
+        document.getElementById("roomsPage");
+
+    const historyPage =
+        document.getElementById("historyPage");
+
+    const roomMenu =
+        document.getElementById("roomMenu");
+
+    const historyMenu =
+        document.getElementById("historyMenu");
+
+
+    if(page === "rooms"){
+
+        roomsPage.classList.add("active");
+
+        historyPage.classList.remove("active");
+
+        roomMenu.classList.add("active");
+
+        historyMenu.classList.remove("active");
+
+        renderRooms();
+
+    }
+
+
+    if(page === "history"){
+
+        roomsPage.classList.remove("active");
+
+        historyPage.classList.add("active");
+
+        roomMenu.classList.remove("active");
+
+        historyMenu.classList.add("active");
+
+        renderHistory();
+
+    }
+
+}
+
+
+/* =========================
+   SAVE DATA
+========================= */
+
+function saveData(){
+
+    localStorage.setItem(
+        "dormRooms",
+        JSON.stringify(rooms)
+    );
+
+}
+
+
+/* =========================
+   RENDER ROOMS
+========================= */
+
+function renderRooms(){
+
+    const grid =
+        document.getElementById("roomGrid");
+
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+
+    const filter =
+        document.getElementById("filter")
+        .value;
+
+
+    grid.innerHTML = "";
+
+
+    rooms
+    .filter(room=>{
+
+        const text =
+            room.id +
+            " " +
+            (room.tenant?.name || "");
+
+
+        const searchMatch =
+            text
+            .toLowerCase()
+            .includes(search);
+
+
+        const filterMatch =
+            filter === "all" ||
+
+            (
+                filter === "available" &&
+                !room.occupied
+            ) ||
+
+            (
+                filter === "occupied" &&
+                room.occupied
+            );
+
+
+        return searchMatch &&
+               filterMatch;
+
+    })
+    .forEach(room=>{
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "room-card";
+
+
+        let html = `
+
+            <div class="room-header">
+
+                <div class="room-number">
+                    ห้อง ${room.id}
+                </div>
+
+                <span class="status ${
+                    room.occupied
+                    ? "occupied"
+                    : "available"
+                }">
+
+                    ${
+                        room.occupied
+                        ? "ไม่ว่าง"
+                        : "ว่าง"
+                    }
+
+                </span>
+
+            </div>
+
+            <div class="room-body">
+
+        `;
+
+
+        /* OCCUPIED */
+
+        if(room.occupied){
+
+            const t =
+                room.tenant;
+
+
+            const water =
+                Math.max(
+                    0,
+                    t.waterNew -
+                    t.waterOld
+                )
+                *
+                t.waterRate;
+
+
+            const electric =
+                Math.max(
+                    0,
+                    t.electricNew -
+                    t.electricOld
+                )
+                *
+                t.electricRate;
+
+
+            const total =
+                room.rent +
+                water +
+                electric;
+
+
+            html += `
+
+                <div class="tenant">
+
+                    <div class="tenant-name">
+                        ${t.name}
+                    </div>
+
+                    <div class="tenant-phone">
+                        ${t.phone || "-"}
+                    </div>
+
+                </div>
+
+
+                <div class="bill">
+
+                    <div class="bill-row">
+
+                        <span>
+                            ค่าเช่า
+                        </span>
+
+                        <strong>
+                            ${room.rent.toLocaleString()} บาท
+                        </strong>
+
+                    </div>
+
+
+                    <div class="bill-row">
+
+                        <span>
+                            ค่าน้ำ
+                        </span>
+
+                        <strong>
+                            ${water.toLocaleString()} บาท
+                        </strong>
+
+                    </div>
+
+
+                    <div class="bill-row">
+
+                        <span>
+                            ค่าไฟ
+                        </span>
+
+                        <strong>
+                            ${electric.toLocaleString()} บาท
+                        </strong>
+
+                    </div>
+
+
+                    <div class="bill-total">
+
+                        <span>
+                            ยอดรวม
+                        </span>
+
+                        <strong>
+                            ${total.toLocaleString()} บาท
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="actions">
+
+                    <button
+                        class="warning"
+                        onclick="editRoom('${room.id}')">
+
+                        แก้ไข
+
+                    </button>
+
+
+                    <button
+                        class="pay"
+                        onclick="payRoom('${room.id}')">
+
+                        ชำระเงิน
+
+                    </button>
+
+
+                    <button
+                        class="danger"
+                        onclick="checkout('${room.id}')">
+
+                        ย้ายออก
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* AVAILABLE */
+
+        else{
+
+            html += `
+
+                <div class="empty-room">
+
+                    <h3>
+                        ห้องว่าง
+                    </h3>
+
+                    <p>
+                        ห้องนี้พร้อมสำหรับผู้เช่า
+                    </p>
+
+                    <button
+                        class="success"
+                        onclick="editRoom('${room.id}')">
+
+                        เพิ่มผู้เช่า
+
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+        html += `
+
+            </div>
+
+        `;
+
+
+        card.innerHTML =
+            html;
+
+
+        grid.appendChild(card);
+
+    });
+
+
+    updateSummary();
+
+}
+
+
+/* =========================
+   SUMMARY
+========================= */
+
+function updateSummary(){
+
+    const total =
+        rooms.length;
+
+
+    const available =
+        rooms.filter(
+            r=>!r.occupied
+        ).length;
+
+
+    const occupied =
+        rooms.filter(
+            r=>r.occupied
+        ).length;
+
+
+    let income = 0;
+
+
+    paymentHistory.forEach(item=>{
+
+        const date =
+            new Date(item.timestamp);
+
+
+        const now =
+            new Date();
+
+
+        if(
+            date.getMonth() ===
+            now.getMonth()
+            &&
+            date.getFullYear() ===
+            now.getFullYear()
+        ){
+
+            income += item.total;
+
+        }
+
+    });
+
+
+    document.getElementById(
+        "totalRooms"
+    ).textContent =
+        total;
+
+
+    document.getElementById(
+        "availableRooms"
+    ).textContent =
+        available;
+
+
+    document.getElementById(
+        "occupiedRooms"
+    ).textContent =
+        occupied;
+
+
+    document.getElementById(
+        "income"
+    ).textContent =
+        income.toLocaleString()
+        + " บาท";
+
+}
+
+
+/* =========================
+   EDIT ROOM
+========================= */
+
+function editRoom(id){
+
+    selectedRoom =
+        rooms.find(
+            r=>r.id === id
+        );
+
+
+    const t =
+        selectedRoom.tenant;
+
+
+    document.getElementById("name").value =
+        t?.name || "";
+
+
+    document.getElementById("phone").value =
+        t?.phone || "";
+
+
+    document.getElementById("waterOld").value =
+        t?.waterOld || 0;
+
+
+    document.getElementById("waterNew").value =
+        t?.waterNew || 0;
+
+
+    document.getElementById("waterRate").value =
+        t?.waterRate || 20;
+
+
+    document.getElementById("electricOld").value =
+        t?.electricOld || 0;
+
+
+    document.getElementById("electricNew").value =
+        t?.electricNew || 0;
+
+
+    document.getElementById("electricRate").value =
+        t?.electricRate || 8;
+
+
+    calculate();
+
+
+    document
+    .getElementById("modal")
+    .classList
+    .add("active");
+
+}
+
+
+/* =========================
+   CALCULATE
+========================= */
+
+function calculate(){
+
+    if(!selectedRoom)
+        return;
+
+
+    const waterOld =
+        Number(
+            document.getElementById("waterOld").value
+        );
+
+
+    const waterNew =
+        Number(
+            document.getElementById("waterNew").value
+        );
+
+
+    const waterRate =
+        Number(
+            document.getElementById("waterRate").value
+        );
+
+
+    const electricOld =
+        Number(
+            document.getElementById("electricOld").value
+        );
+
+
+    const electricNew =
+        Number(
+            document.getElementById("electricNew").value
+        );
+
+
+    const electricRate =
+        Number(
+            document.getElementById("electricRate").value
+        );
+
+
+    const water =
+        Math.max(
+            0,
+            waterNew - waterOld
+        )
+        *
+        waterRate;
+
+
+    const electric =
+        Math.max(
+            0,
+            electricNew - electricOld
+        )
+        *
+        electricRate;
+
+
+    const total =
+        selectedRoom.rent +
+        water +
+        electric;
+
+
+    document.getElementById("rent")
+    .textContent =
+        selectedRoom.rent.toLocaleString()
+        + " บาท";
+
+
+    document.getElementById("water")
+    .textContent =
+        water.toLocaleString()
+        + " บาท";
+
+
+    document.getElementById("electric")
+    .textContent =
+        electric.toLocaleString()
+        + " บาท";
+
+
+    document.getElementById("total")
+    .textContent =
+        total.toLocaleString()
+        + " บาท";
+
+}
+
+
+/* =========================
+   SAVE TENANT
+========================= */
+
+function saveTenant(){
+
+    const name =
+        document
+        .getElementById("name")
+        .value
+        .trim();
+
+
+    if(!name){
+
+        alert(
+            "กรุณากรอกชื่อผู้เช่า"
+        );
+
+        return;
+
+    }
+
+
+    selectedRoom.occupied =
+        true;
+
+
+    selectedRoom.tenant = {
+
+        name:name,
+
+        phone:
+            document.getElementById("phone").value,
+
+        waterOld:
+            Number(
+                document.getElementById("waterOld").value
+            ),
+
+        waterNew:
+            Number(
+                document.getElementById("waterNew").value
+            ),
+
+        waterRate:
+            Number(
+                document.getElementById("waterRate").value
+            ),
+
+        electricOld:
+            Number(
+                document.getElementById("electricOld").value
+            ),
+
+        electricNew:
+            Number(
+                document.getElementById("electricNew").value
+            ),
+
+        electricRate:
+            Number(
+                document.getElementById("electricRate").value
+            )
+
+    };
+
+
+    saveData();
+
+    closeModal();
+
+    renderRooms();
+
+}
+
+
+/* =========================
+   PAYMENT
+========================= */
+
+function payRoom(id){
+
+    const room =
+        rooms.find(
+            r=>r.id === id
+        );
+
+
+    if(!room || !room.occupied)
+        return;
+
+
+    const t =
+        room.tenant;
+
+
+    const water =
+        Math.max(
+            0,
+            t.waterNew -
+            t.waterOld
+        )
+        *
+        t.waterRate;
+
+
+    const electric =
+        Math.max(
+            0,
+            t.electricNew -
+            t.electricOld
+        )
+        *
+        t.electricRate;
+
+
+    const total =
+        room.rent +
+        water +
+        electric;
+
+
+    if(
+        !confirm(
+            `ยืนยันการชำระเงิน ${total.toLocaleString()} บาท หรือไม่?`
+        )
+    )
+        return;
+
+
+    paymentHistory.unshift({
+
+        id:Date.now(),
+
+        room:room.id,
+
+        name:t.name,
+
+        rent:room.rent,
+
+        water:water,
+
+        electric:electric,
+
+        total:total,
+
+        timestamp:new Date().toISOString(),
+
+        date:new Date().toLocaleString(
+            "th-TH"
+        )
+
+    });
+
+
+    localStorage.setItem(
+        "paymentHistory",
+        JSON.stringify(paymentHistory)
+    );
+
+
+    alert(
+        "บันทึกการชำระเงินเรียบร้อยแล้ว"
+    );
+
+
+    updateSummary();
+
+    renderRooms();
+
+}
+
+
+/* =========================
+   HISTORY
+========================= */
+
+function renderHistory(){
+
+    const content =
+        document.getElementById(
+            "historyContent"
+        );
+
+
+    if(paymentHistory.length === 0){
+
+        content.innerHTML = `
+
+            <div class="no-history">
+
+                ยังไม่มีประวัติการชำระเงิน
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    let html = `
+
+        <table class="history-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>วันที่</th>
+                    <th>ห้อง</th>
+                    <th>ผู้เช่า</th>
+                    <th>ค่าเช่า</th>
+                    <th>ค่าน้ำ</th>
+                    <th>ค่าไฟ</th>
+                    <th>ยอดรวม</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+    `;
+
+
+    paymentHistory.forEach(item=>{
+
+        html += `
+
+            <tr>
+
+                <td>
+                    ${item.date}
+                </td>
+
+                <td>
+                    ห้อง ${item.room}
+                </td>
+
+                <td>
+                    ${item.name}
+                </td>
+
+                <td>
+                    ${item.rent.toLocaleString()} บาท
+                </td>
+
+                <td>
+                    ${item.water.toLocaleString()} บาท
+                </td>
+
+                <td>
+                    ${item.electric.toLocaleString()} บาท
+                </td>
+
+                <td class="total-money">
+                    ${item.total.toLocaleString()} บาท
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+
+    html += `
+
+            </tbody>
+
+        </table>
+
+    `;
+
+
+    content.innerHTML =
+        html;
+
+}
+
+
+/* =========================
+   CLEAR HISTORY
+========================= */
+
+function clearHistory(){
+
+    if(paymentHistory.length === 0)
+        return;
+
+
+    if(
+        !confirm(
+            "ต้องการล้างประวัติการชำระเงินทั้งหมดหรือไม่?"
+        )
+    )
+        return;
+
+
+    paymentHistory = [];
+
+
+    localStorage.setItem(
+        "paymentHistory",
+        JSON.stringify(paymentHistory)
+    );
+
+
+    renderHistory();
+
+    updateSummary();
+
+}
+
+
+/* =========================
+   CHECKOUT
+========================= */
+
+function checkout(id){
+
+    if(
+        !confirm(
+            "ต้องการให้ผู้เช่าย้ายออกหรือไม่?"
+        )
+    )
+        return;
+
+
+    const room =
+        rooms.find(
+            r=>r.id === id
+        );
+
+
+    if(!room)
+        return;
+
+
+    room.occupied =
+        false;
+
+
+    room.tenant =
+        null;
+
+
+    saveData();
+
+    renderRooms();
+
+}
+
+
+/* =========================
+   ADD ROOM
+========================= */
+
+function addRoom(){
+
+    const id =
+        prompt(
+            "กรอกเลขห้อง"
+        );
+
+
+    if(!id)
+        return;
+
+
+    if(
+        rooms.some(
+            r=>r.id === id
+        )
+    ){
+
+        alert(
+            "เลขห้องนี้มีอยู่แล้ว"
+        );
+
+        return;
+
+    }
+
+
+    const rent =
+        Number(
+            prompt(
+                "กรอกค่าเช่า",
+                "3500"
+            )
+        );
+
+
+    if(!rent)
+        return;
+
+
+    rooms.push({
+
+        id:id,
+
+        rent:rent,
+
+        occupied:false,
+
+        tenant:null
+
+    });
+
+
+    saveData();
+
+    renderRooms();
+
+}
+
+
+/* =========================
+   CLOSE MODAL
+========================= */
+
+function closeModal(){
+
+    document
+    .getElementById("modal")
+    .classList
+    .remove("active");
+
+
+    selectedRoom =
+        null;
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+renderRooms();
+
+</script>
+
+</body>
+
+</html>
